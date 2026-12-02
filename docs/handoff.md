@@ -11,6 +11,8 @@
    - `docs/mockups/*.dc.html` — 승인된 화면 시안(색·글꼴 정답은 `Main.dc.html`의 `TH` 객체)
 4. 구현 시작 요청 예: "계획서대로 Task 1부터 진행해줘". 계획서 머리말대로 superpowers 실행 스킬(subagent-driven-development 또는 executing-plans)을 쓴다.
 
+5. 스킬·에이전트 규칙은 저장소 루트 `CLAUDE.md`에 있다(자동 적용). 플러그인·스킬 설치 점검과 시작 요청문은 `docs/home-setup.md`.
+
 ## 확정된 결정 (요약)
 - Tauri 2 + React + TypeScript + Vite + TipTap, Windows 전용, 네트워크 기능 없음.
 - 메모 1개 = `.note.json` 1개, 폴더 구조 = 실제 폴더. 기본 위치 `%APPDATA%\Note\notes`, 설정에서 변경 가능.
