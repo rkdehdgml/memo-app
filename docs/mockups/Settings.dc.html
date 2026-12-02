@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>설정 시안</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;cursor:default}
+</style>
+</helmet>
+<div style="width: 1000px; height: 640px; box-sizing: border-box; background: #F1E8D3; padding: 40px; font-family: 'Gowun Dodum', sans-serif; font-size: 14px; color: #3B2F25">
+<div style="height: 100%; background: #FBF6EA; border: 1px solid #D9CBB0; border-radius: 10px; display: flex; overflow: hidden">
+<div style="width: 200px; background: #F1E8D3; border-right: 1px solid #D9CBB0; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 20px; padding: 0 8px 12px">설정</div>
+<div style="padding: 8px 12px; border-radius: 6px; background: #E6D9BA; font-weight: 700">저장 위치</div>
+<div style="padding: 8px 12px">화면</div>
+<div style="padding: 8px 12px">백업</div>
+<div style="padding: 8px 12px">시작과 트레이</div>
+<div style="padding: 8px 12px">단축키</div>
+<div style="padding: 8px 12px">정보</div>
+</div>
+<div style="flex: 1; padding: 28px 36px; display: flex; flex-direction: column; gap: 22px">
+<div>
+<div style="font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 22px; margin-bottom: 10px">저장 위치</div>
+<div style="color: #6E5F50; margin-bottom: 10px">메모와 이미지가 저장되는 폴더입니다. 이 PC 안의 폴더만 지정할 수 있습니다.</div>
+<div style="display: flex; gap: 8px">
+<div style="flex: 1; box-sizing: border-box; height: 36px; border: 1px solid #D9CBB0; border-radius: 6px; background: #FFFFFF; display: flex; align-items: center; padding: 0 12px">C:\Users\사용자\AppData\Roaming\노트\notes</div>
+<button style="height: 36px; padding: 0 16px; border: 1px solid #D9CBB0; border-radius: 6px; background: #F1E8D3">변경…</button>
+<button style="height: 36px; padding: 0 16px; border: 1px solid #D9CBB0; border-radius: 6px; background: #F1E8D3">폴더 열기</button>
+</div>
+</div>
+<div style="height: 1px; background: #D9CBB0"></div>
+<div>
+<div style="font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 18px; margin-bottom: 10px">시작과 트레이</div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 40px"><span>Windows 로그인 시 자동으로 시작</span><span style="width: 40px; height: 22px; border-radius: 11px; background: #D9CBB0; display: inline-block"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 40px"><span>창을 닫으면 트레이로 숨기기</span><span style="width: 40px; height: 22px; border-radius: 11px; background: #A4442B; display: inline-block"></span></div>
+</div>
+<div style="height: 1px; background: #D9CBB0"></div>
+<div>
+<div style="font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 18px; margin-bottom: 10px">백업</div>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 40px"><span>하루 1회 자동 백업 (최근 7개 보관)</span><span style="color: #6E5F50">마지막 백업: 오늘 09:12</span></div>
+</div>
+<div style="margin-top: auto; padding: 10px 14px; border-radius: 6px; background: #F6E3A8; color: #3B2F25">이 앱은 네트워크 기능이 없습니다. 모든 내용은 이 PC에만 저장됩니다.</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":640}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

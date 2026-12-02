@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>노트 메인 화면</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:default}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: {{t.paper}}; color: {{t.ink}}; font-family: 'Gowun Dodum', sans-serif; font-size: 14px; border: 1px solid {{t.line}}">
+
+<div style="height: 36px; flex: none; display: flex; align-items: center; justify-content: space-between; background: {{t.bar}}; padding-left: 12px">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 700">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{t.accent}}" stroke-width="1.6"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M6 6h4M6 9h4"/></svg>
+<span>노트</span>
+</div>
+<div style="display: flex; height: 100%">
+<button aria-label="최소화" style="width: 46px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" stroke="{{t.ink}}" stroke-width="1.2"><path d="M2 6h8"/></svg></button>
+<button aria-label="최대화" style="width: 46px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="{{t.ink}}" stroke-width="1.2"><rect x="2" y="2" width="8" height="8"/></svg></button>
+<button aria-label="닫기(트레이로 숨김)" style="width: 46px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" stroke="{{t.ink}}" stroke-width="1.2"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+</div>
+</div>
+
+<div style="height: 32px; flex: none; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-bottom: 1px solid {{t.line}}; background: {{t.paper}}">
+<sc-for list="{{menus}}" as="m" hint-placeholder-count="6">
+<button style="padding: 4px 12px; border-radius: 4px">{{m}}</button>
+</sc-for>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<div style="width: 264px; flex: none; background: {{t.side}}; border-right: 1px solid {{t.line}}; display: flex; flex-direction: column">
+<div style="padding: 14px 14px 8px; display: flex; align-items: center; justify-content: space-between">
+<span style="font-weight: 700; color: {{t.muted}}; letter-spacing: 0.04em">메모 저장공간</span>
+<div style="display: flex; gap: 4px">
+<button aria-label="새 메모" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{t.ink}}" stroke-width="1.4"><path d="M4 2h6l3 3v9H4z"/><path d="M8 7v4M6 9h4"/></svg></button>
+<button aria-label="새 폴더" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{t.ink}}" stroke-width="1.4"><path d="M2 4h4l1.5 1.5H14V13H2z"/><path d="M8 7.5v3.5M6.2 9.2h3.6"/></svg></button>
+</div>
+</div>
+<div style="margin: 0 14px 10px; height: 32px; box-sizing: border-box; border: 1px solid {{t.line}}; border-radius: 6px; background: {{t.paper}}; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: {{t.muted}}">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="{{t.muted}}" stroke-width="1.4"><circle cx="6" cy="6" r="4"/><path d="M9 9l3.5 3.5"/></svg>
+<span>메모 검색 (Ctrl+Shift+F)</span>
+</div>
+<div style="flex: 1; overflow: hidden; padding: 0 8px">
+<sc-for list="{{tree}}" as="n" hint-placeholder-count="9">
+<div style="display: flex; align-items: center; gap: 6px; height: 30px; padding-left: {{n.pad}}px; border-radius: 6px; background: {{n.bg}}; font-weight: {{n.weight}}">
+<sc-if value="{{n.isFolder}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{t.accent}}" stroke-width="1.4"><path d="M2 4h4l1.5 1.5H14V13H2z"/></svg>
+</sc-if>
+<sc-if value="{{n.isFile}}" hint-placeholder-val="{{ true }}">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{t.muted}}" stroke-width="1.4"><path d="M4 2h6l3 3v9H4z"/><path d="M6 8h4M6 11h4"/></svg>
+</sc-if>
+<span>{{n.name}}</span>
+</div>
+</sc-for>
+</div>
+<div style="padding: 10px 14px; border-top: 1px solid {{t.line}}; display: flex; align-items: center; gap: 8px; color: {{t.muted}}">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="{{t.muted}}" stroke-width="1.4"><path d="M2 4h10l-1 8H3z"/><path d="M5 4V2.5h4V4"/></svg>
+<span>휴지통</span>
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div style="height: 40px; flex: none; display: flex; align-items: flex-end; background: {{t.side}}; border-bottom: 1px solid {{t.line}}; padding-left: 8px; gap: 2px">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+<div style="height: 34px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 8px 8px 0 0; background: {{tb.bg}}; border: 1px solid {{tb.border}}; border-bottom: 0; font-weight: {{tb.weight}}">
+<span>{{tb.name}}</span>
+<svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" stroke="{{t.muted}}" stroke-width="1.3"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>
+</div>
+</sc-for>
+<button aria-label="새 탭" style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke="{{t.muted}}" stroke-width="1.4"><path d="M7 2v10M2 7h10"/></svg></button>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow: hidden; background-color: {{t.paper}}; background-image: {{t.ruled}}; background-position: 0 16px; background-size: {{t.size}}">
+<div style="max-width: 780px; margin: 0 auto; padding: 32px 56px; font-family: {{t.body}}; font-size: 17px; line-height: 32px">
+<h1 style="margin: 0; font-family: {{t.heading}}; font-size: {{t.h1}}; line-height: 64px; font-weight: 700; color: {{t.ink}}">2026 상반기 계획</h1>
+<div style="height: 32px; display: flex; align-items: center; gap: 8px; color: {{t.muted}}; font-family: 'Gowun Dodum', sans-serif; font-size: 13px">2026.12.02 수정 · 개인 / 계획</div>
+<h2 style="margin: 0; font-family: {{t.heading}}; font-size: {{t.h2}}; line-height: 64px; font-weight: 700; color: {{t.accent}}">1. 이번 분기 목표</h2>
+<p style="margin: 0">올해는 <span style="font-weight: 700">작게 시작해서 꾸준히</span> 가는 것이 목표다. 아래 항목은 매주 일요일에 점검한다. <span style="background: {{t.hi}}">끝까지 해보기</span></p>
+<sc-for list="{{todos}}" as="td" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; height: 32px">
+<span style="width: 16px; height: 16px; box-sizing: border-box; border: 1.5px solid {{t.accent}}; border-radius: 3px; background: {{td.box}}; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{td.done}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="{{t.paper}}" stroke-width="1.8"><path d="M2 5.5l2 2 4-5"/></svg></sc-if>
+</span>
+<span style="text-decoration: {{td.line}}; color: {{td.color}}">{{td.text}}</span>
+</div>
+</sc-for>
+<h2 style="margin: 0; font-family: {{t.heading}}; font-size: {{t.h2}}; line-height: 64px; font-weight: 700; color: {{t.accent}}">2. 월별 일정</h2>
+<div style="border: 1px solid {{t.line}}; border-radius: 6px; overflow: hidden; font-size: 15px; line-height: 24px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; background: {{r.bg}}; font-weight: {{r.weight}}; border-top: {{r.top}}">
+<div style="flex: 1; padding: 4px 12px">{{r.a}}</div>
+<div style="flex: 2; padding: 4px 12px; border-left: 1px solid {{t.line}}">{{r.b}}</div>
+<div style="flex: 1; padding: 4px 12px; border-left: 1px solid {{t.line}}">{{r.c}}</div>
+</div>
+</sc-for>
+</div>
+<div style="height: 32px"></div>
+<div style="border-left: 3px solid {{t.accent}}; padding-left: 14px; color: {{t.muted}}; font-style: italic">기록하지 않은 생각은 금방 사라진다.</div>
+</div>
+</div>
+</div>
+</div>
+
+<div style="height: 28px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; background: {{t.bar}}; color: {{t.muted}}; font-size: 12px">
+<span>저장됨 · 방금 전</span>
+<span>이 PC에만 저장됨 · 외부 통신 없음 · 1,240자</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","default":"paper","options":["paper","ruled","grid"]},"mode":{"editor":"enum","default":"light","options":["light","dark"]},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+renderVals() {
+const TH = {
+paper: { paper:'#FBF6EA', side:'#F1E8D3', bar:'#E8DDC3', ink:'#3B2F25', muted:'#6E5F50', line:'#D9CBB0', accent:'#A4442B', hi:'#F6E3A8', heading:"'Gowun Batang',serif", h1:'40px', h2:'26px', body:"'Gowun Batang',serif", ruled:'none', active:'#FBF6EA', sel:'#E6D9BA', head:'#EFE4C9' },
+ruled: { paper:'#FFFEF8', side:'#DCE7D6', bar:'#C9D9C2', ink:'#23303B', muted:'#4F5E69', line:'#B4C9D2', accent:'#2F6B5E', hi:'#FFE98A', heading:"'Nanum Pen Script','Gowun Batang',cursive", h1:'58px', h2:'42px', body:"'Gowun Batang',serif", ruled:'repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #CFE0E6 31px, #CFE0E6 32px)', active:'#FFFEF8', sel:'#C2D5BA', head:'#E6EFE0' },
+dark: { paper:'#26211C', side:'#1B1814', bar:'#15120F', ink:'#EADFCB', muted:'#B6A68F', line:'#3D352C', accent:'#E3A857', hi:'#5B4A1E', heading:"'Gowun Batang',serif", h1:'40px', h2:'26px', body:"'Gowun Batang',serif", ruled:'none', active:'#26211C', sel:'#352E26', head:'#322B24' }
+};
+Object.assign(TH, {
+ruledDark: { paper:'#1F2A33', side:'#17222A', bar:'#111A20', ink:'#E3ECEF', muted:'#A9BAC2', line:'#34454F', accent:'#7FD1B9', hi:'#5A5420', heading:"'Nanum Pen Script','Gowun Batang',cursive", h1:'58px', h2:'42px', body:"'Gowun Batang',serif", ruled:'repeating-linear-gradient(to bottom, transparent 0, transparent 31px, #2E3F4A 31px, #2E3F4A 32px)', active:'#1F2A33', sel:'#2B3B46', head:'#2A3943' },
+grid: { paper:'#F7FAFC', side:'#E6EDF3', bar:'#D5E0EA', ink:'#1E2A38', muted:'#51606F', line:'#BDCCDA', accent:'#1F5FA8', hi:'#CFE6FF', heading:"'Gowun Dodum',sans-serif", h1:'36px', h2:'24px', body:"'Gowun Dodum',sans-serif", ruled:'linear-gradient(#DCE6EF 1px, transparent 1px), linear-gradient(90deg, #DCE6EF 1px, transparent 1px)', size:'32px 32px', active:'#F7FAFC', sel:'#C9D9E8', head:'#E3ECF4' },
+gridDark: { paper:'#1B2430', side:'#141B25', bar:'#0F151D', ink:'#E6EDF5', muted:'#A3B2C2', line:'#2F3B4A', accent:'#6FB1FF', hi:'#2A4A70', heading:"'Gowun Dodum',sans-serif", h1:'36px', h2:'24px', body:"'Gowun Dodum',sans-serif", ruled:'linear-gradient(#263241 1px, transparent 1px), linear-gradient(90deg, #263241 1px, transparent 1px)', size:'32px 32px', active:'#1B2430', sel:'#273446', head:'#263140' }
+});
+const key = this.props.mode === 'dark' ? ({ paper:'dark', ruled:'ruledDark', grid:'gridDark' }[this.props.theme] || 'dark') : this.props.theme;
+const t = Object.assign({ size:'auto' }, TH[key] || TH.paper);
+const tree = [
+{ name:'개인', d:0, folder:true }, { name:'계획', d:1, folder:true }, { name:'2026 상반기 계획', d:2, active:true }, { name:'독서 목록', d:2 },
+{ name:'일기', d:1, folder:true }, { name:'업무', d:0, folder:true }, { name:'회의록', d:1, folder:true }, { name:'프로젝트 아이디어', d:1 }, { name:'빠른 메모', d:0 }
+].map(n => ({ name:n.name, pad:6 + n.d*16, isFolder:!!n.folder, isFile:!n.folder, bg:n.active ? t.sel : 'transparent', weight:n.active ? 700 : 400 }));
+const tabs = [{ name:'2026 상반기 계획', a:true }, { name:'독서 목록' }, { name:'빠른 메모' }].map(x => ({ name:x.name, bg:x.a ? t.active : 'transparent', border:x.a ? t.line : 'transparent', weight:x.a ? 700 : 400 }));
+const todos = [{ text:'매일 30분 글쓰기', done:true }, { text:'주 3회 운동', done:true }, { text:'책 12권 읽기' }].map(x => ({ text:x.text, done:!!x.done, box:x.done ? t.accent : 'transparent', line:x.done ? 'line-through' : 'none', color:x.done ? t.muted : t.ink }));
+const rows = [{ a:'월', b:'내용', c:'담당', h:true }, { a:'1월', b:'독서 모임 시작' , c:'나' }, { a:'3월', b:'자격증 접수', c:'나' }, { a:'6월', b:'상반기 회고', c:'나' }].map((r, i) => ({ a:r.a, b:r.b, c:r.c, bg:r.h ? t.head : 'transparent', weight:r.h ? 700 : 400, top:i ? '1px solid ' + t.line : '0' }));
+return { t, tree, tabs, todos, rows, menus:['파일','편집','서식','보기','도구','도움말'] };
+}
+}
+</script>
+</body>
+</html>

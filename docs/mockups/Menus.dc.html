@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>메뉴 시안</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 560px; box-sizing: border-box; background: #F1E8D3; padding: 40px; display: flex; gap: 40px; font-family: 'Gowun Dodum', sans-serif; font-size: 14px; color: #3B2F25">
+
+<div style="width: 280px">
+<div style="font-weight: 700; margin-bottom: 12px">파일 메뉴</div>
+<div style="background: #FBF6EA; border: 1px solid #D9CBB0; border-radius: 8px; padding: 6px; box-shadow: 0 6px 18px rgba(59,47,37,0.15)">
+<div style="display: flex; justify-content: space-between; padding: 7px 12px; border-radius: 4px; background: #E6D9BA"><span>새 메모</span><span style="color: #6E5F50">Ctrl+N</span></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 12px"><span>새 폴더</span><span style="color: #6E5F50">Ctrl+Shift+N</span></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 12px"><span>열기…</span><span style="color: #6E5F50">Ctrl+O</span></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 12px"><span>저장</span><span style="color: #6E5F50">Ctrl+S</span></div>
+<div style="height: 1px; background: #D9CBB0; margin: 4px 8px"></div>
+<div style="padding: 7px 12px">마크다운으로 내보내기…</div>
+<div style="height: 1px; background: #D9CBB0; margin: 4px 8px"></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 12px"><span>트레이로 숨기기</span><span style="color: #6E5F50">Ctrl+W</span></div>
+<div style="padding: 7px 12px">종료</div>
+</div>
+</div>
+
+<div style="width: 280px">
+<div style="font-weight: 700; margin-bottom: 12px">도구 메뉴</div>
+<div style="background: #FBF6EA; border: 1px solid #D9CBB0; border-radius: 8px; padding: 6px; box-shadow: 0 6px 18px rgba(59,47,37,0.15)">
+<div style="padding: 7px 12px">설정…</div>
+<div style="padding: 7px 12px">저장 위치 열기</div>
+<div style="padding: 7px 12px">휴지통</div>
+<div style="padding: 7px 12px">백업에서 복원…</div>
+<div style="height: 1px; background: #D9CBB0; margin: 4px 8px"></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 12px"><span>전체 검색</span><span style="color: #6E5F50">Ctrl+Shift+F</span></div>
+</div>
+<div style="font-weight: 700; margin: 24px 0 12px">서식 메뉴</div>
+<div style="background: #FBF6EA; border: 1px solid #D9CBB0; border-radius: 8px; padding: 6px">
+<div style="padding: 7px 12px">제목 1 · 2 · 3</div>
+<div style="padding: 7px 12px">굵게 · 기울임 · 밑줄 · 형광펜</div>
+<div style="padding: 7px 12px">목록 · 체크 목록</div>
+<div style="padding: 7px 12px">표 삽입</div>
+</div>
+</div>
+
+<div style="width: 320px">
+<div style="font-weight: 700; margin-bottom: 12px">/ 블록 메뉴 (본문에서 / 입력)</div>
+<div style="background: #FBF6EA; border: 1px solid #D9CBB0; border-radius: 8px; padding: 6px; box-shadow: 0 6px 18px rgba(59,47,37,0.15)">
+<div style="padding: 6px 12px; color: #6E5F50; font-size: 12px">기본 블록</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-radius: 4px; background: #E6D9BA"><span style="font-weight: 700; width: 26px">H1</span><span>제목 1</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px"><span style="font-weight: 700; width: 26px">H2</span><span>제목 2</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px"><span style="font-weight: 700; width: 26px">H3</span><span>제목 3</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px"><span style="width: 26px">•</span><span>글머리 목록</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px"><span style="width: 26px">☐</span><span>체크 목록</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px"><span style="width: 26px">▦</span><span>표</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px"><span style="width: 26px">”</span><span>인용</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px"><span style="width: 26px">&lt;/&gt;</span><span>코드 블록</span></div>
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 700; margin-bottom: 12px">보기 메뉴</div>
+<div style="background: #FBF6EA; border: 1px solid #D9CBB0; border-radius: 8px; padding: 6px; box-shadow: 0 6px 18px rgba(59,47,37,0.15)">
+<div style="padding: 7px 12px">사이드바 보이기</div>
+<div style="height: 1px; background: #D9CBB0; margin: 4px 8px"></div>
+<div style="padding: 7px 12px; background: #E6D9BA; border-radius: 4px">테마 ▸ A · B · C</div>
+<div style="padding: 7px 12px">모드 ▸ 라이트 · 다크 · 시스템</div>
+<div style="height: 1px; background: #D9CBB0; margin: 4px 8px"></div>
+<div style="padding: 7px 12px">글자 크기</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":560}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
