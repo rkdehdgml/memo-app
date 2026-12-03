@@ -1,9 +1,26 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
 node_modules/
 dist/
+dist-ssr/
 target/
 src-tauri/target/
+*.local
 backups/
-*.log
+.superpowers/
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Secrets
 .env
 .env.*
 .claude/settings.local.json
+
+release/
