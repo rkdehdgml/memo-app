@@ -90,7 +90,7 @@ describe("applyTheme", () => {
     applyTheme({ theme: "neon", mode: "auto", fontSize: 99 });
     const el = document.documentElement;
     expect(el.dataset.theme).toBe("paper");
-    expect(el.style.getPropertyValue("--font-size")).toBe("22px");
+    expect(el.style.getPropertyValue("--font-size")).toBe("40px");
   });
 
   it("plain(에디트플러스) 테마는 줄·무늬가 없고 라이트는 흰 바탕·검정 글자, 다크는 검은 바탕이다", () => {
@@ -99,5 +99,22 @@ describe("applyTheme", () => {
     expect(THEMES.plain.light.ink).toBe("#000000");
     expect(lum(THEMES.plain.dark.paper)).toBeLessThan(0.02);
     expect(lum(THEMES.plain.dark.ink)).toBeGreaterThan(0.5);
+  });
+
+  it("글자 크기에 따라 줄 간격(--lh)과 배율(--zoom)이 같은 비율로 바뀐다(기준 17px = 32px)", () => {
+    const el = document.documentElement;
+    for (const [size, zoom, lh] of [[17, 1, 32], [34, 2, 64], [10, 10 / 17, 320 / 17]] as const) {
+      applyTheme({ theme: "paper", mode: "light", fontSize: size });
+      expect(Number(el.style.getPropertyValue("--zoom")), String(size)).toBeCloseTo(zoom, 5);
+      expect(parseFloat(el.style.getPropertyValue("--lh")), String(size)).toBeCloseTo(lh, 5);
+    }
+    applyTheme({ theme: "paper", mode: "light", fontSize: 5 }); // 범위 밖은 10으로
+    expect(el.style.getPropertyValue("--font-size")).toBe("10px");
+  });
+
+  it("줄노트·모눈 무늬는 줄 간격 변수를 따라가 글자 크기에 맞춰 같이 커지고 작아진다", () => {
+    expect(THEMES.ruled.light.pattern).toContain("var(--lh)");
+    expect(THEMES.ruled.light.pattern).not.toMatch(/\b32px\b/);
+    expect(THEMES.grid.light.patternSize).toBe("var(--lh) var(--lh)");
   });
 });

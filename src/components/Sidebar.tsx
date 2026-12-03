@@ -10,6 +10,10 @@ interface Props {
   expanded: Set<string>;
   activePath: string | null;
   onToggle: (path: string) => void;
+  /** 새 메모·새 폴더가 들어갈 폴더(빈 문자열이면 최상위). 표시용 */
+  targetFolder?: string;
+  /** 목록의 빈 곳을 눌러 폴더 선택을 푼다(= 최상위가 대상) */
+  onClearTarget?: () => void;
   onOpen: (path: string) => void;
   onNewNote?: () => void;
   onNewFolder?: () => void;
@@ -80,7 +84,7 @@ function NameInput({ label, initial = "", depth, error, onSubmit, onCancel }: Na
 
 export function Sidebar(p: Props) {
   const { tree, expanded, activePath, onToggle, onOpen, creating, renaming, inlineError } = p;
-  const [menu, setMenu] = useState<{ node: TreeNode; x: number; y: number } | null>(null);
+  const [menu, setMenu] = useState<{ node: TreeNode | null; x: number; y: number } | null>(null);
   const rows = flattenTree(tree, expanded);
 
   const press = (e: KeyboardEvent, node: TreeNode, act: () => void) => {
@@ -117,6 +121,12 @@ export function Sidebar(p: Props) {
     } else return;
     e.preventDefault();
   };
+
+  // 빈 곳 우클릭: 최상위에 만들기
+  const rootItems: ContextItem[] = [
+    { id: "root-note", label: "새 메모 (최상위)", onSelect: () => p.onStartCreate?.("note", "") },
+    { id: "root-folder", label: "새 폴더 (최상위)", onSelect: () => p.onStartCreate?.("folder", "") },
+  ];
 
   const menuItems = (node: TreeNode): ContextItem[] => {
     const rename = { id: "rename", label: "이름 바꾸기", onSelect: () => p.onStartRename?.(node.path) };
@@ -160,7 +170,17 @@ export function Sidebar(p: Props) {
         <Svg size={14}><circle cx="6.5" cy="6.5" r="4" /><path d="M9.5 9.5l3.5 3.5" /></Svg>
         <span>메모 검색 (Ctrl+Shift+F)</span>
       </button>
-      <div className="tree" role="tree" aria-label="메모 목록">
+      <div
+        className="tree"
+        role="tree"
+        aria-label="메모 목록"
+        onClick={(e) => { if (e.target === e.currentTarget) p.onClearTarget?.(); }}
+        onContextMenu={(e) => {
+          if (e.target !== e.currentTarget) return; // 항목 위 우클릭은 항목 메뉴가 처리한다
+          e.preventDefault();
+          setMenu({ node: null, x: e.clientX, y: e.clientY });
+        }}
+      >
         {creating?.parent === "" && createRow(0)}
         {rows.length === 0 && !creating && <p className="tree-empty">메모가 없습니다. 위의 ‘새 메모’로 시작해 보세요.</p>}
         {rows.map(({ node, depth }) => {
@@ -174,7 +194,7 @@ export function Sidebar(p: Props) {
                 aria-level={depth + 1}
                 aria-selected={folder ? undefined : node.path === activePath}
                 aria-expanded={folder ? expanded.has(node.path) : undefined}
-                className={node.path === activePath ? "tree-row sel" : "tree-row"}
+                className={(node.path === activePath ? "tree-row sel" : "tree-row") + (folder && p.targetFolder === node.path ? " target" : "")}
                 style={{ paddingLeft: 6 + depth * 16 }}
                 onClick={act}
                 onKeyDown={(e) => press(e, node, act)}
@@ -210,7 +230,7 @@ export function Sidebar(p: Props) {
         <Svg size={14}><path d="M2.5 4.5h11l-1 9h-9z" /><path d="M6 4.5V3h4v1.5" /></Svg>
         <span>휴지통</span>
       </button>
-      {menu && <ContextMenu x={menu.x} y={menu.y} items={menuItems(menu.node)} onClose={() => setMenu(null)} />}
+      {menu && <ContextMenu x={menu.x} y={menu.y} items={menu.node ? menuItems(menu.node) : rootItems} onClose={() => setMenu(null)} />}
     </aside>
   );
 }

@@ -9,7 +9,7 @@ export interface Palette {
 }
 type Mode = "light" | "dark";
 
-const RULED = (c: string) => `repeating-linear-gradient(to bottom, transparent 0, transparent 31px, ${c} 31px, ${c} 32px)`;
+const RULED = (c: string) => `repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--lh) - 1px), ${c} calc(var(--lh) - 1px), ${c} var(--lh))`;
 const GRID = (c: string) => `linear-gradient(${c} 1px, transparent 1px), linear-gradient(90deg, ${c} 1px, transparent 1px)`;
 
 // 색값은 docs/mockups/Main.dc.html 의 TH 표에서 그대로 옮겼다.
@@ -19,12 +19,12 @@ export const THEMES: Record<ThemeName, Record<Mode, Palette>> = {
     dark: { paper: "#26211C", side: "#1B1814", bar: "#15120F", ink: "#EADFCB", muted: "#B6A68F", line: "#3D352C", accent: "#E3A857", hi: "#5B4A1E", head: "#322B24", sel: "#352E26", active: "#26211C", pattern: "none", patternSize: "auto", patternPos: "0 0" },
   },
   ruled: {
-    light: { paper: "#FFFEF8", side: "#DCE7D6", bar: "#C9D9C2", ink: "#23303B", muted: "#4F5E69", line: "#B4C9D2", accent: "#2F6B5E", hi: "#FFE98A", head: "#E6EFE0", sel: "#C2D5BA", active: "#FFFEF8", pattern: RULED("#CFE0E6"), patternSize: "auto", patternPos: "0 29px" },
-    dark: { paper: "#1F2A33", side: "#17222A", bar: "#111A20", ink: "#E3ECEF", muted: "#A9BAC2", line: "#34454F", accent: "#7FD1B9", hi: "#5A5420", head: "#2A3943", sel: "#2B3B46", active: "#1F2A33", pattern: RULED("#2E3F4A"), patternSize: "auto", patternPos: "0 29px" },
+    light: { paper: "#FFFEF8", side: "#DCE7D6", bar: "#C9D9C2", ink: "#23303B", muted: "#4F5E69", line: "#B4C9D2", accent: "#2F6B5E", hi: "#FFE98A", head: "#E6EFE0", sel: "#C2D5BA", active: "#FFFEF8", pattern: RULED("#CFE0E6"), patternSize: "auto", patternPos: "0 calc(var(--lh) - 3px * var(--zoom))" },
+    dark: { paper: "#1F2A33", side: "#17222A", bar: "#111A20", ink: "#E3ECEF", muted: "#A9BAC2", line: "#34454F", accent: "#7FD1B9", hi: "#5A5420", head: "#2A3943", sel: "#2B3B46", active: "#1F2A33", pattern: RULED("#2E3F4A"), patternSize: "auto", patternPos: "0 calc(var(--lh) - 3px * var(--zoom))" },
   },
   grid: {
-    light: { paper: "#F7FAFC", side: "#E6EDF3", bar: "#D5E0EA", ink: "#1E2A38", muted: "#51606F", line: "#BDCCDA", accent: "#1F5FA8", hi: "#CFE6FF", head: "#E3ECF4", sel: "#C9D9E8", active: "#F7FAFC", pattern: GRID("#DCE6EF"), patternSize: "32px 32px", patternPos: "0 16px" },
-    dark: { paper: "#1B2430", side: "#141B25", bar: "#0F151D", ink: "#E6EDF5", muted: "#A3B2C2", line: "#2F3B4A", accent: "#6FB1FF", hi: "#2A4A70", head: "#263140", sel: "#273446", active: "#1B2430", pattern: GRID("#263241"), patternSize: "32px 32px", patternPos: "0 16px" },
+    light: { paper: "#F7FAFC", side: "#E6EDF3", bar: "#D5E0EA", ink: "#1E2A38", muted: "#51606F", line: "#BDCCDA", accent: "#1F5FA8", hi: "#CFE6FF", head: "#E3ECF4", sel: "#C9D9E8", active: "#F7FAFC", pattern: GRID("#DCE6EF"), patternSize: "var(--lh) var(--lh)", patternPos: "0 calc(var(--lh) / 2)" },
+    dark: { paper: "#1B2430", side: "#141B25", bar: "#0F151D", ink: "#E6EDF5", muted: "#A3B2C2", line: "#2F3B4A", accent: "#6FB1FF", hi: "#2A4A70", head: "#263140", sel: "#273446", active: "#1B2430", pattern: GRID("#263241"), patternSize: "var(--lh) var(--lh)", patternPos: "0 calc(var(--lh) / 2)" },
   },
   // 에디트플러스처럼 줄·무늬 없는 흰 바탕/검은 바탕(흑백 계열)
   plain: {
@@ -44,7 +44,9 @@ export function resolveMode(mode: ModeName, prefersDark: boolean): Mode {
   return mode === "system" ? (prefersDark ? "dark" : "light") : mode;
 }
 
-const MIN_FONT = 14, MAX_FONT = 22;
+const MIN_FONT = 10, MAX_FONT = 40;
+/** 기준 글자 크기(17px)에서 줄 간격 32px·제목·표 등 편집 영역 전체를 같은 비율로 키우고 줄인다. */
+const BASE_SIZE = 17, BASE_LINE = 32;
 
 /** html에 테마를 적용한다. system 모드면 OS 변경을 따라가며, 반환 함수로 구독을 해제한다. */
 export function applyTheme(s: { theme: ThemeName; mode: ModeName; fontSize: number; fontFamily?: string }): () => void {
@@ -64,6 +66,8 @@ export function applyTheme(s: { theme: ThemeName; mode: ModeName; fontSize: numb
       el.style.setProperty(`--${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`, v);
     }
     el.style.setProperty("--font-size", `${size}px`);
+    el.style.setProperty("--zoom", String(size / BASE_SIZE));
+    el.style.setProperty("--lh", `${(BASE_LINE * size) / BASE_SIZE}px`);
     const custom = fontStack(s.fontFamily); // 사용자가 고른 글꼴이 테마 기본보다 앞선다
     if (custom) {
       el.style.setProperty("--font-body", custom);

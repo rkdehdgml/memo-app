@@ -94,13 +94,13 @@ describe("App 뼈대", () => {
     expect(api.setSettings).toHaveBeenCalledWith(expect.objectContaining({ theme: "ruled" }));
   });
 
-  it("글자 크기는 14~22 범위를 넘지 않는다", async () => {
-    api.getSettings.mockResolvedValue({ ...settings, fontSize: 22 });
+  it("글자 크기는 10~40 범위를 넘지 않는다", async () => {
+    api.getSettings.mockResolvedValue({ ...settings, fontSize: 40 });
     render(<App />);
     await screen.findByText("빠른 메모");
     fireEvent.click(screen.getByRole("menuitem", { name: "보기" }));
     fireEvent.click(screen.getByRole("menuitem", { name: /글자 크게/ }));
-    await waitFor(() => expect(api.setSettings).toHaveBeenCalledWith(expect.objectContaining({ fontSize: 22 })));
+    await waitFor(() => expect(api.setSettings).toHaveBeenCalledWith(expect.objectContaining({ fontSize: 40 })));
   });
 
   it("저장이 끝나기 전에 글자 크게를 두 번 눌러도 둘 다 반영된다(17→19)", async () => {

@@ -73,6 +73,31 @@ describe("새 메모·새 폴더", () => {
     await waitFor(() => expect(api.createFolder).toHaveBeenCalledWith("개인", "계획"));
   });
 
+  it("폴더를 누르지 않았거나 빈 곳을 눌러 선택을 풀면 새 폴더는 최상위에 만든다", async () => {
+    render(<App />);
+    fireEvent.click(await screen.findByText("개인"));
+    expect(screen.getByRole("treeitem", { name: /개인/ })).toHaveClass("target");
+    fireEvent.click(screen.getByRole("tree", { name: "메모 목록" })); // 빈 곳(목록 자체)
+    expect(screen.getByRole("treeitem", { name: /개인/ })).not.toHaveClass("target");
+    fireEvent.click(screen.getByRole("button", { name: "새 폴더" }));
+    typeName("새 폴더 이름", "최상위폴더");
+    await waitFor(() => expect(api.createFolder).toHaveBeenCalledWith("", "최상위폴더"));
+  });
+
+  it("빈 곳 우클릭 메뉴로 최상위에 새 폴더·새 메모를 만들고, 폴더 우클릭은 그 폴더 안에 만든다", async () => {
+    render(<App />);
+    await screen.findByText("개인");
+    fireEvent.click(screen.getByText("개인")); // 선택돼 있어도 빈 곳 우클릭은 최상위
+    fireEvent.contextMenu(screen.getByRole("tree", { name: "메모 목록" }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: "새 폴더 (최상위)" }));
+    typeName("새 폴더 이름", "A");
+    await waitFor(() => expect(api.createFolder).toHaveBeenCalledWith("", "A"));
+    fireEvent.contextMenu(screen.getByText("개인"));
+    fireEvent.click(await screen.findByRole("menuitem", { name: "새 폴더" }));
+    typeName("새 폴더 이름", "B");
+    await waitFor(() => expect(api.createFolder).toHaveBeenCalledWith("개인", "B"));
+  });
+
   it("Ctrl+N으로도 새 메모 입력이 시작된다", async () => {
     render(<App />);
     await screen.findByText("빠른 메모");

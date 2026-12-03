@@ -62,6 +62,7 @@ export const MENUS: Menu[] = [
     label: "보기",
     items: [
       { id: "view.sidebar", label: "사이드바 보이기", shortcut: "Ctrl+\\" },
+      { id: "view.formatBar", label: "서식 줄 표시/숨기기" },
       "-",
       { id: "view.theme.paper", label: "테마: 크림 종이" },
       { id: "view.theme.ruled", label: "테마: 줄노트" },

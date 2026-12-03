@@ -310,7 +310,7 @@ export default function App() {
   const handlers = useMemo<Record<string, () => void>>(() => {
     const theme = (t: ThemeName) => () => patch({ theme: t });
     const mode = (m: ModeName) => () => patch({ mode: m });
-    const size = (d: number) => () => patch((s) => ({ fontSize: Math.min(22, Math.max(14, s.fontSize + d)) }));
+    const size = (d: number) => () => patch((s) => ({ fontSize: Math.min(40, Math.max(10, s.fontSize + d)) }));
     // 서식·편집 명령은 열린 메모가 있을 때만 연결한다(막힌 메모는 편집기가 없어 아무 일도 하지 않는다).
     const ed = (run: (e: NonNullable<ReturnType<typeof getActiveEditor>>) => void) => () => {
       const e = getActiveEditor();
@@ -355,6 +355,7 @@ export default function App() {
       "file.newNote": () => startCreate("note", selectedFolder),
       "file.newFolder": () => startCreate("folder", selectedFolder),
       "view.sidebar": () => setSidebar((v) => !v),
+      "view.formatBar": () => patch((s) => ({ formatBarHidden: !s.formatBarHidden })),
       "file.open": () => setPanel("search"),
       "file.hide": () => void api.hideToTray().catch(fail),
       "file.quit": () => void api.quitApp().catch(fail),
@@ -394,6 +395,24 @@ export default function App() {
     return () => document.removeEventListener("keydown", onKey);
   }, [handlers, panel]);
 
+  // Ctrl+마우스 휠로 글자 크기를 바꾼다(WebView 기본 확대는 막는다). 휠 한 칸(100)당 1단계, 터치패드의 잔 움직임은 모아서 처리한다.
+  useEffect(() => {
+    let acc = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      if (acc !== 0 && Math.sign(acc) !== Math.sign(e.deltaY)) acc = 0;
+      acc += e.deltaY;
+      const steps = Math.trunc(Math.abs(acc) / 100);
+      if (steps === 0) return;
+      const d = acc < 0 ? 1 : -1; // 위로 굴리면 크게
+      acc -= Math.sign(acc) * steps * 100;
+      patch((s) => ({ fontSize: Math.min(40, Math.max(10, s.fontSize + d * steps)) }));
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
+  }, [patch]);
+
   // 안내를 못 받아도 앱 사용에는 지장이 없으므로 실패는 무시한다.
   useEffect(() => {
     void Promise.resolve().then(() => api.storageNotice()).then(setNotice, () => {});
@@ -402,7 +421,6 @@ export default function App() {
   return (
     <div className="app">
       <MenuBar handlers={handlers} />
-      <FormatToolbar handlers={handlers} />
       {notice && (
         <div className="banner" role="status" aria-label="저장 위치 안내">
           <span>{notice}</span>
@@ -426,6 +444,8 @@ export default function App() {
             expanded={expanded}
             activePath={tabs.active}
             onToggle={toggle}
+            targetFolder={selectedFolder}
+            onClearTarget={() => setSelectedFolder("")}
             onOpen={openNote}
             onNewNote={() => startCreate("note", selectedFolder)}
             onSearch={() => setPanel("search")}
@@ -450,6 +470,7 @@ export default function App() {
             onClose={(path) => dispatch({ type: "close", path })}
             onNew={() => startCreate("note", selectedFolder)}
           />
+          {tabs.active && <FormatToolbar handlers={handlers} hidden={!!settings?.formatBarHidden} onToggle={handlers["view.formatBar"]} />}
           {tabs.active ? (
             <div role="tabpanel" id={PANEL_ID} aria-labelledby={tabId(tabs.active)} style={{ display: "contents" }}>
               <NoteEditor key={tabs.active} path={tabs.active} onStatus={setEditorStatus} />

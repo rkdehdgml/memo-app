@@ -43,7 +43,16 @@ const ENTRIES = new Map(
 );
 
 /** 서식 메뉴의 항목을 아이콘으로 바로 누르는 줄. 같은 핸들러를 쓰며, 편집할 메모가 없으면 비활성이다. */
-export function FormatToolbar({ handlers }: { handlers: Record<string, () => void> }) {
+export function FormatToolbar({ handlers, hidden = false, onToggle }: { handlers: Record<string, () => void>; hidden?: boolean; onToggle?: () => void }) {
+  if (hidden) {
+    return (
+      <div className="format-toolbar collapsed">
+        <button type="button" className="fmt-btn" aria-label="서식 줄 펼치기" title="서식 줄 펼치기" aria-expanded={false} onMouseDown={(e) => e.preventDefault()} onClick={onToggle}>
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+      </div>
+    );
+  }
   return (
     <div className="format-toolbar" role="toolbar" aria-label="서식">
       {GROUPS.map((g, gi) => (
@@ -69,6 +78,9 @@ export function FormatToolbar({ handlers }: { handlers: Record<string, () => voi
           })}
         </div>
       ))}
+      <button type="button" className="fmt-btn fmt-fold" aria-label="서식 줄 접기" title="서식 줄 접기" aria-expanded onMouseDown={(e) => e.preventDefault()} onClick={onToggle}>
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
     </div>
   );
 }

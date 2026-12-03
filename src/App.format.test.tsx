@@ -171,4 +171,37 @@ describe("서식 > 표 편집", () => {
     menu("서식", /표 삭제/);
     expect(json()).toBe(before);
   });
+
+  it("서식 줄은 메모가 열려 있을 때만 보이고, 접기·펴기가 설정에 저장된다", async () => {
+    render(<App />);
+    await screen.findByText("빠른 메모");
+    expect(screen.queryByRole("toolbar", { name: "서식" })).toBeNull();
+    await openNote();
+    expect(await screen.findByRole("toolbar", { name: "서식" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "서식 줄 접기" }));
+    await waitFor(() => expect(api.setSettings).toHaveBeenLastCalledWith(expect.objectContaining({ formatBarHidden: true })));
+    expect(await screen.findByRole("button", { name: "서식 줄 펼치기" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "서식 줄 펼치기" }));
+    await waitFor(() => expect(api.setSettings).toHaveBeenLastCalledWith(expect.objectContaining({ formatBarHidden: false })));
+  });
+
+  it("Ctrl+휠로 글자 크기가 1단계씩 바뀌고(14~22), Ctrl 없는 휠과 터치패드의 작은 움직임은 무시한다", async () => {
+    render(<App />);
+    await screen.findByText("빠른 메모");
+    const last = () => { const c = api.setSettings.mock.calls; return (c[c.length - 1]?.[0] as { fontSize: number } | undefined)?.fontSize; };
+    const wheel = (deltaY: number, ctrlKey: boolean) => {
+      const e = new WheelEvent("wheel", { deltaY, ctrlKey, cancelable: true, bubbles: true });
+      act(() => { window.dispatchEvent(e); });
+      return e;
+    };
+    expect(wheel(-100, false).defaultPrevented).toBe(false);
+    expect(api.setSettings).not.toHaveBeenCalled();
+    expect(wheel(-100, true).defaultPrevented).toBe(true); // 기본 확대는 막는다
+    await waitFor(() => expect(last()).toBe(18));
+    wheel(100, true);
+    await waitFor(() => expect(last()).toBe(17));
+    const calls = api.setSettings.mock.calls.length;
+    wheel(30, true); // 터치패드의 작은 움직임: 모일 때까지 바뀌지 않는다
+    expect(api.setSettings.mock.calls.length).toBe(calls);
+  });
 });

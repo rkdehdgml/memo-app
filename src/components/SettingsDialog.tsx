@@ -195,7 +195,7 @@ export function SettingsDialog({ settings, onPatch, onChangeDir, onAutostart, on
               </label>
               <label className="set-row">
                 <span>글자 크기 {settings.fontSize}px</span>
-                <input type="range" aria-label="글자 크기" min={14} max={22} step={1} value={settings.fontSize} onChange={(e) => onPatch({ fontSize: Number(e.target.value) })} />
+                <input type="range" aria-label="글자 크기" min={10} max={40} step={1} value={settings.fontSize} onChange={(e) => onPatch({ fontSize: Number(e.target.value) })} />
               </label>
             </section>
           )}

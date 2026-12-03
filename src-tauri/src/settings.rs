@@ -38,6 +38,8 @@ pub struct Settings {
     pub font_family: String,
     pub close_to_tray: bool,
     pub autostart: bool,
+    /// 서식 아이콘 줄을 접었는지(기본 펼침)
+    pub format_bar_hidden: bool,
     pub session: Session,
 }
 
@@ -51,6 +53,7 @@ impl Default for Settings {
             font_family: String::new(),
             close_to_tray: true,
             autostart: false,
+            format_bar_hidden: false,
             session: Session::default(),
         }
     }
@@ -88,7 +91,7 @@ fn sanitize(s: &mut Settings, app_dir: &Path) {
     if !MODES.contains(&s.mode.as_str()) {
         s.mode = "system".into();
     }
-    s.font_size = s.font_size.clamp(14, 22);
+    s.font_size = s.font_size.clamp(10, 40);
     // 글꼴 값은 화면에서 CSS가 되므로 id 모양이 아니면 버린다.
     if s.font_family.len() > 40 || !s.font_family.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') {
         s.font_family.clear();
@@ -312,15 +315,15 @@ mod tests {
     fn out_of_range_values_are_corrected() {
         let d = app();
         let mut s = load(d.path());
-        s.font_size = 13;
+        s.font_size = 9;
         s.theme = "neon".into();
         s.mode = "auto".into();
         save(d.path(), &s).unwrap();
         let a = load(d.path());
-        assert_eq!((a.font_size, a.theme.as_str(), a.mode.as_str()), (14, "paper", "system"));
-        s.font_size = 23;
+        assert_eq!((a.font_size, a.theme.as_str(), a.mode.as_str()), (10, "paper", "system"));
+        s.font_size = 41;
         save(d.path(), &s).unwrap();
-        assert_eq!(load(d.path()).font_size, 22);
+        assert_eq!(load(d.path()).font_size, 40);
     }
 
     #[test]
@@ -533,6 +536,19 @@ mod tests {
     }
 
     #[test]
+    fn format_bar_hidden_defaults_to_shown_and_round_trips() {
+        let d = app();
+        assert!(!load(d.path()).format_bar_hidden);
+        let s = Settings { format_bar_hidden: true, ..Settings::default() };
+        save(d.path(), &s).unwrap();
+        assert!(load(d.path()).format_bar_hidden);
+        // 옛 설정 파일(항목 없음)은 펼침으로 읽는다
+        fs::write(d.path().join("settings.json"), r#"{"theme":"grid"}"#).unwrap();
+        let old = load(d.path());
+        assert_eq!((old.theme.as_str(), old.format_bar_hidden), ("grid", false));
+    }
+
+    #[test]
     fn plain_theme_is_kept_and_unknown_theme_still_falls_back() {
         let d = app();
         let s = Settings { theme: "plain".into(), ..Settings::default() };
@@ -580,7 +596,7 @@ mod tests {
                 sc.spawn(move || {
                     for j in 0..25 {
                         let mut s = load(p);
-                        s.font_size = 14 + ((i + j) % 8) as u8;
+                        s.font_size = 10 + ((i + j) % 8) as u8;
                         s.session.open = if (i + j) % 2 == 0 { (0..300).map(|n| format!("n{n}.note.json")).collect() } else { vec![] };
                         update(p, s).unwrap();
                     }

@@ -17,7 +17,9 @@ describe("서식 아이콘 줄", () => {
 
   it("편집할 메모가 없으면(핸들러 없음) 모두 비활성이고, 눌러도 오류가 없다", () => {
     render(<FormatToolbar handlers={{}} />);
-    for (const b of screen.getAllByRole("button")) {
+    const icons = screen.getAllByRole("button").filter((b) => !/서식 줄/.test(b.getAttribute("aria-label") ?? ""));
+    expect(icons).toHaveLength(fmtItems.length);
+    for (const b of icons) {
       expect(b).toBeDisabled();
       fireEvent.click(b);
     }
@@ -30,5 +32,16 @@ describe("서식 아이콘 줄", () => {
     const ev = new MouseEvent("mousedown", { bubbles: true, cancelable: true });
     b.dispatchEvent(ev);
     expect(ev.defaultPrevented).toBe(true);
+  });
+
+  it("접기 버튼은 onToggle을 부르고, 접힌 상태에는 펼치기 버튼만 남는다", () => {
+    const onToggle = vi.fn();
+    const { rerender } = render(<FormatToolbar handlers={{ "fmt.bold": vi.fn() }} onToggle={onToggle} />);
+    fireEvent.click(screen.getByRole("button", { name: "서식 줄 접기" }));
+    expect(onToggle).toHaveBeenCalledTimes(1);
+    rerender(<FormatToolbar handlers={{ "fmt.bold": vi.fn() }} hidden onToggle={onToggle} />);
+    expect(screen.queryByRole("button", { name: "굵게" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "서식 줄 펼치기" }));
+    expect(onToggle).toHaveBeenCalledTimes(2);
   });
 });

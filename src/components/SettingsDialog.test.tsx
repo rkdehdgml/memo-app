@@ -83,12 +83,12 @@ describe("SettingsDialog", () => {
     expect(screen.getByRole("radio", { name: /크림 종이/ })).toHaveAttribute("aria-checked", "true");
   });
 
-  it("글자 크기 슬라이더는 14~22 범위이고 값을 넘긴다", () => {
+  it("글자 크기 슬라이더는 10~40 범위이고 값을 넘긴다", () => {
     const p = setup();
     tab("화면");
     const r = screen.getByRole("slider", { name: "글자 크기" });
-    expect(r).toHaveAttribute("min", "14");
-    expect(r).toHaveAttribute("max", "22");
+    expect(r).toHaveAttribute("min", "10");
+    expect(r).toHaveAttribute("max", "40");
     fireEvent.change(r, { target: { value: "20" } });
     expect(p.onPatch).toHaveBeenCalledWith({ fontSize: 20 });
   });

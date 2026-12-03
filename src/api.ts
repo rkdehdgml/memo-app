@@ -10,7 +10,7 @@ export interface SearchHit { path: string; title: string; snippet: string }
 export interface BackupItem { id: string; date: string }
 export interface Session { open: string[]; active: string | null }
 export interface Settings {
-  notesDir: string; theme: ThemeName; mode: ModeName; fontSize: number; /** 비면 테마 기본 글꼴, "system", 또는 번들 글꼴 id */ fontFamily?: string;
+  notesDir: string; theme: ThemeName; mode: ModeName; fontSize: number; /** 비면 테마 기본 글꼴, "system", 또는 번들 글꼴 id */ fontFamily?: string; /** 서식 아이콘 줄을 접었는지(없으면 펼침) */ formatBarHidden?: boolean;
   closeToTray: boolean; autostart: boolean; session: Session;
 }
 
